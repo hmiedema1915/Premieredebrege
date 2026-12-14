@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="fy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Premjêre</title>
+<meta name="description" content="In bysûndere digitale filmpremjêre út Fryslân.">
+<meta name="theme-color" content="#071a45">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. BASIS
+   ========================================================= */
+:root{
+  --navy-950:#040e27;
+  --navy-900:#071a45;
+  --navy-800:#0b2462;
+  --royal:#163f9e;
+  --royal-2:#2257c9;
+  --cream:#f8f1e4;
+  --cream-dim:rgba(248,241,228,.74);
+  --red:#d3283d;
+  --red-soft:#e5505f;
+  --gold:#d8b26a;
+  --gold-light:#f4dfaa;
+  --serif:"Fraunces","Iowan Old Style",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease-cine:cubic-bezier(.77,0,.18,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;
+  background:var(--navy-950);color:var(--cream);
+  font-family:var(--sans);font-size:clamp(1rem,.95rem + .25vw,1.125rem);line-height:1.65;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+svg{display:block}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold-light);outline-offset:5px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.8em;
+  font-size:.74rem;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);
+}
+.eyebrow::before,.eyebrow::after{content:"";width:2.4em;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.eyebrow::after{transform:scaleX(-1)}
+
+/* =========================================================
+   2. ACHTERGROND & ZWEVENDE POMPEBLÊDEN
+   ========================================================= */
+.backdrop{
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(110% 70% at 50% -10%,#173a8f 0%,transparent 60%),
+    radial-gradient(80% 60% at 50% 115%,#0f2c74 0%,transparent 65%),
+    linear-gradient(180deg,var(--navy-900),var(--navy-950));
+}
+/* diagonale banen: subtiele echo van de Friese vlag */
+.backdrop::after{
+  content:"";position:absolute;inset:-30%;
+  background:repeating-linear-gradient(-30deg,rgba(248,241,228,.022) 0 90px,transparent 90px 180px);
+}
+.float-layer{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;transition:opacity 1.2s ease}
+body.is-premiere .float-layer{opacity:.55}
+.float-depth{
+  position:absolute;inset:-6%;
+  transform:translate3d(calc(var(--px,0) * var(--d) * 1px),calc(var(--py,0) * var(--d) * 1px + var(--sy,0) * var(--d) * -.006px),0);
+  transition:transform .6s var(--ease-out);
+}
+.float-leaf{
+  position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);
+  color:var(--c);opacity:var(--o);
+  animation:drift var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+.float-leaf.is-glow{filter:drop-shadow(0 0 10px rgba(244,223,170,.55))}
+@keyframes drift{
+  from{transform:translate3d(0,0,0) rotate(var(--r0))}
+  to{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--r1))}
+}
+
+/* =========================================================
+   3. INTRODUCTIE
+   ========================================================= */
+.intro{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:grid;place-items:center;text-align:center;
+  padding:clamp(4.5rem,8vw,6rem) clamp(1.25rem,5vw,4rem);
+  overflow:hidden;isolation:isolate;
+}
+.intro__halo{
+  position:absolute;left:50%;top:50%;width:min(95vmin,820px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(60,115,255,.30) 0%,rgba(34,87,201,.10) 40%,transparent 68%);
+  transform:translate(-50%,-50%);z-index:-1;animation:breathe 8s ease-in-out infinite;
+}
+@keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.08);opacity:.8}}
+.rosette{
+  position:absolute;left:50%;top:50%;z-index:-1;color:var(--gold);pointer-events:none;
+  width:min(118vmin,1000px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:.17;
+}
+.rosette svg{width:100%;height:100%;animation:spin 180s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.intro__inner{max-width:52rem;display:flex;flex-direction:column;align-items:center;gap:clamp(1.1rem,2.4vw,1.6rem)}
+.intro__title{
+  margin:0;font-family:var(--serif);font-weight:300;
+  font-size:clamp(2.7rem,8.4vw,6.6rem);line-height:.98;letter-spacing:-.02em;
+  font-variation-settings:"opsz" 144;
+  text-shadow:0 0 40px rgba(60,115,255,.45);
+}
+.intro__title em{
+  font-style:italic;font-weight:400;
+  background:linear-gradient(100deg,var(--gold-light),var(--gold) 45%,var(--cream) 60%,var(--gold));
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:goldflow 7s ease-in-out infinite;
+}
+@keyframes goldflow{50%{background-position:100% 0}}
+.intro__lead{margin:0;max-width:34rem;color:var(--cream-dim);font-size:clamp(1.02rem,1rem + .4vw,1.25rem)}
+.intro__hint{margin:0;font-size:.8rem;letter-spacing:.06em;color:rgba(248,241,228,.45)}
+
+/* tekst verschijnt in fases */
+.intro.is-playing .appear{opacity:0;animation:appear 1.4s var(--ease-out) forwards;animation-delay:var(--delay,0s)}
+@keyframes appear{
+  from{opacity:0;transform:translateY(22px);filter:blur(8px)}
+  to{opacity:1;transform:none;filter:blur(0)}
+}
+
+/* de grote knop */
+.btn-premiere{
+  position:relative;display:inline-flex;align-items:center;gap:1rem;margin-top:.6rem;
+  padding:1.25rem 2.5rem 1.25rem 2rem;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(244,223,170,.55);
+  background:linear-gradient(135deg,rgba(34,87,201,.45),rgba(7,26,69,.75));
+  font-weight:700;font-size:clamp(.88rem,.8rem + .4vw,1.06rem);letter-spacing:.24em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 24px 60px -24px rgba(0,0,0,.9),0 0 0 0 rgba(244,223,170,0);
+  overflow:hidden;isolation:isolate;
+  transition:transform .6s var(--ease-out),box-shadow .6s var(--ease-out),border-color .6s,background .6s;
+}
+.btn-premiere::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,240,205,.5) 50%,transparent 70%);
+  transform:translateX(-130%);transition:transform 1s var(--ease-out);
+}
+.btn-premiere::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 0 0 rgba(244,223,170,.45);animation:ring 3.2s ease-out infinite;
+}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(244,223,170,.4)}70%,100%{box-shadow:0 0 0 18px rgba(244,223,170,0)}}
+.btn-premiere:hover,.btn-premiere:focus-visible{
+  transform:translateY(-3px) scale(1.025);border-color:var(--gold-light);
+  background:linear-gradient(135deg,rgba(34,87,201,.7),rgba(11,36,98,.9));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 30px 70px -24px rgba(0,0,0,.9),0 0 50px rgba(244,223,170,.32);
+}
+.btn-premiere:hover::before,.btn-premiere:focus-visible::before{transform:translateX(130%)}
+.btn-premiere:active{transform:translateY(0) scale(.99)}
+.btn-premiere__leaf{width:1.7em;height:1.7em;color:var(--red-soft);transition:transform .8s var(--ease-out);filter:drop-shadow(0 0 8px rgba(211,40,61,.6))}
+.btn-premiere:hover .btn-premiere__leaf{transform:rotate(-24deg) scale(1.15)}
+
+/* water onderaan */
+.water{position:absolute;left:0;right:0;bottom:0;height:clamp(70px,12vw,130px);z-index:-1;pointer-events:none;opacity:.5}
+.water svg{position:absolute;bottom:0;left:0;width:200%;height:100%}
+.water .w1{animation:wave 22s linear infinite}
+.water .w2{animation:wave 34s linear infinite reverse;opacity:.6}
+@keyframes wave{to{transform:translateX(-50%)}}
+
+/* =========================================================
+   4. HULPKNOPPEN (volledig scherm / nieuw venster)
+   ========================================================= */
+.utility{position:fixed;top:max(1rem,env(safe-area-inset-top));right:1rem;z-index:40;display:flex;gap:.5rem}
+.chip{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .9rem;border-radius:999px;cursor:pointer;
+  font-size:.75rem;font-weight:500;letter-spacing:.06em;text-decoration:none;
+  background:rgba(4,14,39,.55);border:1px solid rgba(248,241,228,.18);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:border-color .3s,background .3s;
+}
+.chip:hover{border-color:var(--gold);background:rgba(11,36,98,.75)}
+.chip svg{width:14px;height:14px}
+
+/* =========================================================
+   5. DE ONTHULLING (vlagbanen + aftellen)
+   ========================================================= */
+.bands{position:fixed;top:0;bottom:0;left:-45vw;right:-45vw;z-index:50;display:flex;pointer-events:none}
+.bands.is-in{pointer-events:auto}
+.band{
+  flex:1;margin:0 -1px;display:grid;place-items:center;
+  transform:skewX(-18deg) translateY(-103%);
+  transition:transform .8s var(--ease-cine);transition-delay:calc(var(--i) * 60ms);
+}
+.band:nth-child(odd){background:linear-gradient(180deg,var(--royal),var(--navy-800))}
+.band:nth-child(even){background:linear-gradient(180deg,#fffaf0,var(--cream))}
+.band svg{width:clamp(30px,4.5vw,64px);height:auto;color:var(--red);transform:skewX(18deg)}
+.bands.is-in .band{transform:skewX(-18deg) translateY(0)}
+.bands.is-out .band{transform:skewX(-18deg) translateY(103%)}
+.bands.no-trans .band{transition:none}
+
+.countdown{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .45s ease}
+.countdown.is-on{opacity:1}
+.countdown__disc{
+  position:relative;width:min(62vmin,340px);aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 50% 38%,var(--navy-800),var(--navy-950) 75%);
+  box-shadow:0 0 0 1px rgba(244,223,170,.35),0 0 90px rgba(34,87,201,.7),0 40px 90px rgba(0,0,0,.6);
+}
+.countdown__ring{position:absolute;inset:6%;width:88%;height:88%;transform:rotate(-90deg)}
+.countdown__ring circle{fill:none;stroke-width:1.6}
+.countdown__ring .track{stroke:rgba(244,223,170,.15)}
+.countdown__ring .prog{stroke:var(--gold-light);stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289}
+.countdown.tick .prog{animation:ringfill .9s linear forwards}
+@keyframes ringfill{to{stroke-dashoffset:0}}
+.countdown__orbit{position:absolute;inset:-14%;animation:spin 9s linear infinite}
+.countdown__orbit span{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;transform:rotate(var(--a)) translateY(calc(min(62vmin,340px) * -.64)) rotate(180deg)}
+.countdown__orbit svg{width:100%;height:100%}
+.countdown__label{font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.countdown__num{
+  display:block;font-family:var(--serif);font-weight:300;line-height:1;
+  font-size:min(30vmin,170px);color:var(--cream);text-shadow:0 0 40px rgba(244,223,170,.5);
+}
+.countdown.tick .countdown__num{animation:numpop .9s var(--ease-out)}
+@keyframes numpop{
+  0%{opacity:0;transform:scale(1.6);filter:blur(10px)}
+  35%{opacity:1;transform:scale(1);filter:blur(0)}
+  85%{opacity:1}
+  100%{opacity:0;transform:scale(.85)}
+}
+.skip{position:fixed;right:1.25rem;bottom:max(1.25rem,env(safe-area-inset-bottom));z-index:70}
+
+#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
+
+/* =========================================================
+   6. HERO – TITEL VAN DE CLIP
+   ========================================================= */
+.hero{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:grid;place-items:center;text-align:center;overflow:hidden;
+  padding:clamp(5rem,10vw,7rem) clamp(1.25rem,4vw,3rem) clamp(4rem,8vw,6rem);
+}
+.hero .rosette{opacity:.14;width:min(150vmin,1300px)}
+.hero .rosette svg{animation-duration:240s;animation-direction:reverse}
+.hero__inner{max-width:70rem;display:flex;flex-direction:column;align-items:center;gap:clamp(1rem,2.2vw,1.5rem)}
+.hero__title-wrap{position:relative;display:inline-block;padding:.05em .1em;overflow:hidden}
+.hero__title{
+  margin:0;font-family:var(--serif);font-weight:400;font-variation-settings:"opsz" 144;
+  font-size:clamp(3rem,11vw,9.5rem);line-height:.95;letter-spacing:-.025em;
+  text-shadow:0 0 50px rgba(244,223,170,.28),0 4px 30px rgba(0,0,0,.4);
+}
+.hero__title:focus{outline:none}
+.word{display:inline-block;white-space:nowrap}
+.char{display:inline-block;opacity:0;transform:translateY(.4em) rotate(5deg);filter:blur(14px)}
+.hero.is-revealed .char{animation:charIn 1.2s var(--ease-out) forwards;animation-delay:calc(.2s + var(--i) * 55ms)}
+@keyframes charIn{to{opacity:1;transform:none;filter:blur(0)}}
+.hero__title-wrap::after{
+  content:"";position:absolute;inset:0;pointer-events:none;display:none;
+}
+.hero.is-revealed .hero__title-wrap::after{animation:sweep 1.8s var(--ease-out) 1.4s forwards}
+.hero.is-revealed .hero__title{animation:titleglow 3s ease-out 1.2s both}
+@keyframes titleglow{0%{text-shadow:0 0 0 rgba(244,223,170,0)}40%{text-shadow:0 0 60px rgba(244,223,170,.7),0 0 120px rgba(60,115,255,.6)}100%{text-shadow:0 0 50px rgba(244,223,170,.28),0 4px 30px rgba(0,0,0,.4)}}
+@keyframes sweep{to{transform:translateX(110%)}}
+.flare{width:min(420px,70vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent);transform:scaleX(0);box-shadow:0 0 14px var(--gold)}
+.hero.is-revealed .flare{animation:flare 1.4s var(--ease-out) 1s forwards}
+@keyframes flare{to{transform:scaleX(1)}}
+.hero__sub{margin:0;max-width:38rem;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.15rem,1rem + .9vw,1.7rem);color:var(--cream-dim)}
+.hero__makers{margin:0;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(248,241,228,.6)}
+
+.rv{opacity:0}
+.hero.is-revealed .rv{animation:appear 1.3s var(--ease-out) forwards;animation-delay:var(--delay,0s)}
+
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:.7rem;padding:.95rem 1.7rem;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(248,241,228,.28);background:rgba(4,14,39,.35);text-decoration:none;
+  font-weight:500;font-size:.92rem;letter-spacing:.08em;
+  transition:border-color .4s,background .4s,transform .5s var(--ease-out),box-shadow .4s;
+}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--gold);background:rgba(22,63,158,.45);transform:translateY(-2px);box-shadow:0 0 30px rgba(244,223,170,.2)}
+.btn-ghost svg{width:18px;height:18px;transition:transform .5s var(--ease-out)}
+.btn-ghost:hover svg{transform:translateY(3px)}
+
+/* =========================================================
+   7. DE VIDEOCLIP
+   ========================================================= */
+.film{position:relative;padding:clamp(4rem,10vw,8rem) clamp(1rem,4vw,3rem)}
+.section-head{max-width:40rem;margin:0 auto clamp(2.5rem,5vw,4rem);text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.section-head h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.05;letter-spacing:-.015em}
+.section-head h2 em{font-style:italic;color:var(--gold-light)}
+.section-head p{margin:0;color:var(--cream-dim)}
+
+.film-card{
+  position:relative;max-width:1080px;margin:0 auto;padding:clamp(.6rem,1.6vw,1.3rem);border-radius:clamp(18px,2.5vw,30px);
+  background:linear-gradient(160deg,rgba(34,87,201,.38),rgba(7,26,69,.88) 45%,rgba(4,14,39,.96));
+  border:1px solid rgba(244,223,170,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 50px 110px -35px rgba(0,0,0,.95),0 0 140px -30px rgba(60,115,255,.65);
+}
+.film-card::before{
+  content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;
+  background:conic-gradient(from var(--ang,0deg),transparent 0 70%,rgba(244,223,170,.6) 80%,transparent 90%);
+  filter:blur(14px);opacity:.55;animation:orbitglow 9s linear infinite;
+}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes orbitglow{to{--ang:360deg}}
+.corner{position:absolute;width:clamp(44px,7vw,84px);height:auto;color:var(--gold);pointer-events:none}
+.corner--tl{top:clamp(-22px,-2.4vw,-12px);left:clamp(-22px,-2.4vw,-12px)}
+.corner--tr{top:clamp(-22px,-2.4vw,-12px);right:clamp(-22px,-2.4vw,-12px);transform:scaleX(-1)}
+.corner--bl{bottom:clamp(-22px,-2.4vw,-12px);left:clamp(-22px,-2.4vw,-12px);transform:scaleY(-1)}
+.corner--br{bottom:clamp(-22px,-2.4vw,-12px);right:clamp(-22px,-2.4vw,-12px);transform:scale(-1,-1)}
+
+.screen{position:relative;aspect-ratio:16/9;border-radius:clamp(12px,1.6vw,20px);overflow:hidden;background:#000}
+.screen iframe,.screen video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.poster{
+  position:absolute;inset:0;width:100%;height:100%;padding:1rem;border:0;cursor:pointer;
+  display:grid;place-items:center;text-align:center;overflow:hidden;
+  background:
+    radial-gradient(70% 90% at 50% 40%,rgba(34,87,201,.55),transparent 70%),
+    linear-gradient(180deg,var(--navy-800),var(--navy-950));
+}
+.poster__pattern{position:absolute;inset:0;width:100%;height:100%;color:var(--cream);opacity:.08;transition:transform 8s linear,opacity .6s}
+.poster:hover .poster__pattern{transform:scale(1.08);opacity:.12}
+.poster__content{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(.6rem,1.6vw,1.1rem)}
+.play{
+  position:relative;flex:none;width:clamp(68px,10vw,112px);height:clamp(68px,10vw,112px);border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#fff3cf,var(--gold-light) 35%,var(--gold) 70%,#a57d36);
+  box-shadow:0 0 0 clamp(6px,1vw,12px) rgba(244,223,170,.12),0 0 70px rgba(244,223,170,.45),0 20px 40px rgba(0,0,0,.5);
+  transition:transform .6s var(--ease-out),box-shadow .6s;
+}
+.play::before,.play::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(244,223,170,.6);animation:pulse 2.8s ease-out infinite}
+.play::after{animation-delay:1.4s}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.play svg{width:34%;height:34%;margin-left:8%;color:var(--navy-900)}
+.poster:hover .play,.poster:focus-visible .play{transform:scale(1.1);box-shadow:0 0 0 14px rgba(244,223,170,.16),0 0 100px rgba(244,223,170,.6),0 20px 40px rgba(0,0,0,.5)}
+.poster:focus-visible{outline:2px solid var(--gold-light);outline-offset:-6px}
+.poster__title{font-family:var(--serif);font-size:clamp(1.15rem,2.8vw,2.1rem);line-height:1.1}
+.poster__hint{font-size:clamp(.65rem,1.2vw,.78rem);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.poster.is-empty{cursor:default}
+.poster.is-empty .play{filter:grayscale(.7) brightness(.7)}
+
+.film-meta{max-width:1080px;margin:clamp(1.8rem,3vw,2.4rem) auto 0;display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;justify-content:space-between}
+.film-meta__fallback{margin:0;font-size:.88rem;color:rgba(248,241,228,.6)}
+.film-meta__fallback a{color:var(--gold-light);text-underline-offset:3px}
+
+/* scroll-onthulling */
+.on-scroll{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease-out),transform 1.2s var(--ease-out)}
+.on-scroll.is-visible{opacity:1;transform:none}
+
+/* sierlijn */
+.divider{display:flex;align-items:center;gap:.8rem;color:var(--gold)}
+.divider::before,.divider::after{content:"";width:clamp(40px,10vw,90px);height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.divider::after{transform:scaleX(-1)}
+.divider svg{width:14px;height:14px}
+.divider svg:nth-child(2){width:20px;height:20px;color:var(--red-soft)}
+
+/* =========================================================
+   8. AFSLUITING
+   ========================================================= */
+.finale{
+  position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;
+  padding:clamp(5rem,10vw,8rem) clamp(1.25rem,4vw,3rem);
+  background:radial-gradient(60% 50% at 50% 50%,rgba(34,87,201,.28),transparent 70%);
+}
+.bloom{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.bloom span{
+  position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2);color:var(--c);opacity:0;
+  transform:rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(180deg) scale(0);
+  transition:transform 1.4s var(--ease-out),opacity 1.4s var(--ease-out);transition-delay:calc(var(--i) * 70ms + .3s);
+}
+.finale.is-visible .bloom span{opacity:var(--o);transform:rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(180deg) scale(1)}
+.bloom span svg{width:100%;height:100%;animation:sway 6s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.6s)}
+@keyframes sway{to{transform:rotate(12deg) scale(1.06)}}
+
+.finale__inner{position:relative;max-width:46rem;display:flex;flex-direction:column;align-items:center;gap:clamp(1.1rem,2.4vw,1.6rem)}
+.finale__title{
+  margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-variation-settings:"opsz" 144;
+  font-size:clamp(3rem,10.5vw,8.4rem);line-height:.95;letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--cream) 20%,var(--gold-light) 45%,var(--gold) 55%,var(--cream) 80%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:goldflow 8s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(244,223,170,.25));
+}
+.finale__msg{margin:0;color:var(--cream-dim);font-size:clamp(1.05rem,1rem + .45vw,1.3rem)}
+.finale__credits{margin:0;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.finale .on-scroll:nth-child(2){transition-delay:.15s}
+.finale .on-scroll:nth-child(3){transition-delay:.3s}
+.finale .on-scroll:nth-child(4){transition-delay:.45s}
+.finale .on-scroll:nth-child(5){transition-delay:.6s}
+.finale .on-scroll:nth-child(6){transition-delay:.75s}
+
+.site-foot{padding:2rem 1rem max(2rem,env(safe-area-inset-bottom));text-align:center;font-size:.78rem;letter-spacing:.12em;color:rgba(248,241,228,.4)}
+
+/* =========================================================
+   9. RESPONSIVE & MINDER BEWEGING
+   ========================================================= */
+@media (max-width:600px){
+  .btn-premiere{padding:1.05rem 1.6rem 1.05rem 1.3rem;letter-spacing:.16em}
+  .eyebrow{letter-spacing:.28em}
+  .film-meta{justify-content:center;text-align:center}
+  .bloom{opacity:.35}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important;animation-delay:0s !important}
+  .float-leaf{animation:none}
+  .char,.rv,.on-scroll{opacity:1 !important;transform:none !important;filter:none !important}
+  .finale .bloom span{opacity:var(--o);transform:rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(180deg) scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     SVG-BIBLIOTHEEK: eigen pompeblêden en ornamenten
+     ========================================================= -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- gevuld pompeblêd -->
+    <symbol id="pb" viewBox="0 0 100 100">
+      <path fill="currentColor" d="M50 94C28 79 6 61 6 38 6 20 19 7 34 7c9 0 14 5 16 13 2-8 7-13 16-13 15 0 28 13 28 31 0 23-22 41-44 56Z"/>
+    </symbol>
+    <!-- lijn-pompeblêd met nerven -->
+    <symbol id="pb-line" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path stroke-width="2.6" d="M50 94C28 79 6 61 6 38 6 20 19 7 34 7c9 0 14 5 16 13 2-8 7-13 16-13 15 0 28 13 28 31 0 23-22 41-44 56Z"/>
+        <path stroke-width="1.6" d="M50 22v62M50 44C42 40 33 33 26 25M50 44c8-4 17-11 24-19M50 62C40 58 28 52 19 44M50 62c10-4 22-10 31-18"/>
+      </g>
+    </symbol>
+    <!-- hoekornament -->
+    <symbol id="corner" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path stroke-width="1.4" d="M8 116V46C8 24 24 8 46 8h70"/>
+        <path stroke-width="1" opacity=".6" d="M18 116V52c0-19 15-34 34-34h64"/>
+        <path stroke-width="1.2" d="M30 60c0-17 13-30 30-30"/>
+      </g>
+      <circle cx="116" cy="8" r="2.4" fill="currentColor"/>
+      <circle cx="8" cy="116" r="2.4" fill="currentColor"/>
+      <use href="#pb" x="20" y="20" width="22" height="22" transform="rotate(-45 31 31)" style="color:#d3283d"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  </defs>
+</svg>
+
+<div class="backdrop" aria-hidden="true"></div>
+<div class="float-layer" id="floatLayer" aria-hidden="true">
+  <div class="float-depth" data-depth="10" style="--d:10"></div>
+  <div class="float-depth" data-depth="26" style="--d:26"></div>
+</div>
+
+<div class="utility">
+  <a class="chip" id="openNew" href="#" target="_blank" rel="noopener" hidden>
+    <svg aria-hidden="true"><use href="#i-external"/></svg><span>Iepenje yn nij finster</span>
+  </a>
+  <button class="chip" id="fsToggle" type="button" hidden>
+    <svg aria-hidden="true"><use href="#i-expand"/></svg><span>Folslein skerm</span>
+  </button>
+</div>
+
+<!-- =========================================================
+     1. INTRODUCTIE
+     ========================================================= -->
+<section class="intro is-playing" id="intro" aria-labelledby="introTitle">
+  <div class="intro__halo" aria-hidden="true"></div>
+  <div class="rosette" data-rosette="14" aria-hidden="true"></div>
+
+  <div class="intro__inner">
+    <p class="eyebrow appear" style="--delay:.3s">Fryslân presintearret</p>
+    <h1 class="intro__title appear" id="introTitle" style="--delay:.7s">In bysûndere<br><em>premjêre</em></h1>
+    <p class="intro__lead appear" style="--delay:1.3s">
+      Doch de ljochten mar út. Wat no komt, is spesjaal makke foar <span data-cfg="klas">jim</span>.
+    </p>
+    <button class="btn-premiere appear" id="startBtn" type="button" style="--delay:1.9s">
+      <svg class="btn-premiere__leaf" aria-hidden="true"><use href="#pb"/></svg>
+      <span>ÛNTDEK DE FERRASSING</span>
+    </button>
+    <p class="intro__hint appear" style="--delay:2.4s">Klik op de knop of druk op Enter</p>
+  </div>
+
+  <div class="water" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 1600 120" preserveAspectRatio="none">
+      <path fill="none" stroke="#f4dfaa" stroke-opacity=".35" stroke-width="1.2" d="M0 60 Q100 30 200 60 T400 60 T600 60 T800 60 T1000 60 T1200 60 T1400 60 T1600 60"/>
+      <path fill="none" stroke="#f8f1e4" stroke-opacity=".18" stroke-width="1" d="M0 85 Q100 60 200 85 T400 85 T600 85 T800 85 T1000 85 T1200 85 T1400 85 T1600 85"/>
+    </svg>
+    <svg class="w2" viewBox="0 0 1600 120" preserveAspectRatio="none">
+      <path fill="none" stroke="#2257c9" stroke-opacity=".9" stroke-width="1.4" d="M0 100 Q100 80 200 100 T400 100 T600 100 T800 100 T1000 100 T1200 100 T1400 100 T1600 100"/>
+    </svg>
+  </div>
+</section>
+
+<!-- =========================================================
+     2. ONTHULLING (overlay)
+     ========================================================= -->
+<div class="bands" id="bands" aria-hidden="true" hidden>
+  <div class="band" style="--i:0"></div>
+  <div class="band" style="--i:1"><svg><use href="#pb"/></svg></div>
+  <div class="band" style="--i:2"></div>
+  <div class="band" style="--i:3"><svg><use href="#pb"/></svg></div>
+  <div class="band" style="--i:4"></div>
+  <div class="band" style="--i:5"><svg><use href="#pb"/></svg></div>
+  <div class="band" style="--i:6"></div>
+</div>
+
+<div class="countdown" id="countdown" role="status" aria-live="polite" hidden>
+  <div class="countdown__disc">
+    <div class="countdown__orbit" aria-hidden="true">
+      <span style="--a:0deg"><svg style="color:#d3283d"><use href="#pb"/></svg></span>
+      <span style="--a:90deg"><svg style="color:#f4dfaa"><use href="#pb-line"/></svg></span>
+      <span style="--a:180deg"><svg style="color:#d3283d"><use href="#pb"/></svg></span>
+      <span style="--a:270deg"><svg style="color:#f4dfaa"><use href="#pb-line"/></svg></span>
+    </div>
+    <svg class="countdown__ring" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="track" cx="50" cy="50" r="46"/>
+      <circle class="prog" cx="50" cy="50" r="46"/>
+    </svg>
+    <div>
+      <span class="countdown__label">De film begjint oer</span>
+      <span class="countdown__num" id="countNum">3</span>
+    </div>
+  </div>
+</div>
+<button class="btn-ghost skip" id="skipBtn" type="button" hidden>Oerslaan</button>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- =========================================================
+     HOOFDINHOUD (na de onthulling)
+     ========================================================= -->
+<main id="premiere" hidden>
+
+  <!-- TITEL -->
+  <section class="hero" id="hero" aria-labelledby="clipTitle">
+    <div class="rosette" data-rosette="18" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="eyebrow rv" style="--delay:.1s">Hjoed yn premjêre</p>
+      <div class="hero__title-wrap">
+        <h2 class="hero__title" id="clipTitle" tabindex="-1" data-cfg="titel" data-split>Titel fan de clip</h2>
+      </div>
+      <div class="flare" aria-hidden="true"></div>
+      <p class="hero__sub rv" style="--delay:1.5s" data-cfg="ondertitel">Ondertitel</p>
+      <div class="divider rv" style="--delay:1.8s" aria-hidden="true">
+        <svg><use href="#pb-line"/></svg><svg><use href="#pb"/></svg><svg><use href="#pb-line"/></svg>
+      </div>
+      <p class="hero__makers rv" style="--delay:2s" data-cfg="makers">Makke troch …</p>
+      <a class="btn-ghost rv" style="--delay:2.4s" href="#film">
+        <span>Nei de film</span><svg aria-hidden="true"><use href="#i-down"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="film" id="film" aria-labelledby="filmTitle">
+    <header class="section-head on-scroll">
+      <p class="eyebrow">Doek op</p>
+      <h2 id="filmTitle">Lean efteroer en <em>genietsje</em></h2>
+      <p>Dit is ús film, mei in knypeach nei it lân fan wetter, wyn en pompeblêden.</p>
+    </header>
+
+    <div class="film-card on-scroll">
+      <svg class="corner corner--tl" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="corner corner--tr" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="corner corner--bl" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="corner corner--br" aria-hidden="true"><use href="#corner"/></svg>
+
+      <div class="screen" id="screen">
+        <button class="poster" id="poster" type="button" aria-describedby="posterHint">
+          <svg class="poster__pattern" aria-hidden="true">
+            <defs>
+              <pattern id="leafPattern" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+                <use href="#pb-line" x="8" y="8" width="22" height="22"/>
+                <use href="#pb-line" x="40" y="40" width="16" height="16"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#leafPattern)"/>
+          </svg>
+          <span class="poster__content">
+            <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+            <span class="poster__title" data-cfg="titel">Titel fan de clip</span>
+            <span class="poster__hint" id="posterHint">Klik om de film te starten</span>
+          </span>
+          <span class="sr-only">Start de film</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="film-meta on-scroll">
+      <p class="film-meta__fallback" id="fallback" hidden>
+        Wurket de film hjir net? <a id="fallbackLink" href="#" target="_blank" rel="noopener">Sjoch him op YouTube ↗</a>
+      </p>
+      <a class="btn-ghost" href="#finale"><span>Klear mei sjen? Nei it slot</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </section>
+
+  <!-- AFSLUITING -->
+  <section class="finale" id="finale" aria-labelledby="finaleTitle">
+    <div class="bloom" id="bloom" aria-hidden="true"></div>
+    <div class="finale__inner">
+      <p class="eyebrow on-scroll">Tige tank foar it sjen</p>
+      <h2 class="finale__title on-scroll" id="finaleTitle">Dit wie foar jim!</h2>
+      <div class="divider on-scroll" aria-hidden="true">
+        <svg><use href="#pb-line"/></svg><svg><use href="#pb"/></svg><svg><use href="#pb-line"/></svg>
+      </div>
+      <p class="finale__msg on-scroll" data-cfg="slotboodskip">Slotboodskip</p>
+      <p class="finale__credits on-scroll" data-cfg="makers">Makke troch …</p>
+      <button class="btn-premiere on-scroll" id="replayBtn" type="button">
+        <svg class="btn-premiere__leaf" aria-hidden="true"><use href="#i-replay"/></svg>
+        <span>BELIBJE IT NOCHRIS</span>
+      </button>
+    </div>
+  </section>
+
+  <footer class="site-foot">Makke mei leafde yn Fryslân</footer>
+</main>
+
+<script>
+/* =========================================================
+   INSTELLINGEN – PAS ALLEEN DIT BLOK AAN
+   ========================================================= */
+const CONFIG = {
+  // Plak hier de link naar je YouTube-video.
+  // Werkt met: youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/… of een embed-link.
+  youtube: "",
+
+  // Alternatief: een eigen videobestand in dezelfde map als index.html (bijv. "clip.mp4").
+  // Laat 'youtube' dan leeg.
+  videobestand: "",
+
+  titel: "Ús Fryslân",
+  ondertitel: "In fideoclip oer wetter, wyn en wêr't wy wei komme",
+  klas: "klasse 3B",
+  makers: "Makke troch [dyn namme]",
+  slotboodskip: "Tank dat jim der binne. Wy hoopje dat jim krekt sa genoaten hawwe fan it sjen as wy fan it meitsjen.",
+
+  // Optioneel: het webadres waar deze pagina online staat (bijv. https://jouwnaam.github.io/premiere/).
+  // Binnen Google Sites verschijnt dan een knop "Iepenje yn nij finster".
+  siteUrl: ""
+};
+
+/* =========================================================
+   CODE – hieronder hoef je niets te wijzigen
+   ========================================================= */
+(() => {
+  "use strict";
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+  const reduced = () => motionQuery.matches;
+  const rand = (min, max) => min + Math.random() * (max - min);
+
+  const els = {
+    intro: $("#intro"), main: $("#premiere"), hero: $("#hero"), title: $("#clipTitle"),
+    startBtn: $("#startBtn"), replayBtn: $("#replayBtn"), skipBtn: $("#skipBtn"),
+    bands: $("#bands"), countdown: $("#countdown"), countNum: $("#countNum"),
+    screen: $("#screen"), poster: $("#poster"), posterHint: $("#posterHint"),
+    fallback: $("#fallback"), fallbackLink: $("#fallbackLink"),
+    finale: $("#finale"), bloom: $("#bloom"), floatLayer: $("#floatLayer")
+  };
+
+  /* ---------- annuleerbaar wachten (voor de knop "Oerslaan") ---------- */
+  let skipping = false;
+  const waiters = new Set();
+  function sleep(ms) {
+    return new Promise(resolve => {
+      const done = () => { clearTimeout(t); waiters.delete(done); resolve(); };
+      const t = setTimeout(done, skipping ? 0 : ms);
+      waiters.add(done);
+    });
+  }
+  function skip() { skipping = true; [...waiters].forEach(fn => fn()); }
+
+  /* ---------- 1. instellingen toepassen ---------- */
+  function applyConfig() {
+    $$("[data-cfg]").forEach(el => {
+      const value = CONFIG[el.dataset.cfg];
+      if (value) el.textContent = value;
+    });
+    document.title = `Premjêre · ${CONFIG.titel}`;
+    splitTitle(els.title);
+
+    if (CONFIG.siteUrl && window.self !== window.top) {
+      const link = $("#openNew");
+      link.href = CONFIG.siteUrl;
+      link.hidden = false;
+    }
+  }
+
+  function splitTitle(el) {
+    const text = el.textContent.trim();
+    el.setAttribute("aria-label", text);
+    el.textContent = "";
+    let i = 0;
+    text.split(/\s+/).forEach((word, w, all) => {
+      const wordEl = document.createElement("span");
+      wordEl.className = "word";
+      wordEl.setAttribute("aria-hidden", "true");
+      [...word].forEach(ch => {
+        const c = document.createElement("span");
+        c.className = "char";
+        c.style.setProperty("--i", i++);
+        c.textContent = ch;
+        wordEl.appendChild(c);
+      });
+      el.appendChild(wordEl);
+      if (w < all.length - 1) el.appendChild(document.createTextNode(" "));
+    });
+  }
+
+  /* ---------- 2. decoratie opbouwen ---------- */
+  const NS = "http://www.w3.org/2000/svg";
+  function leafSvg(symbol) {
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 100 100");
+    const use = document.createElementNS(NS, "use");
+    use.setAttribute("href", symbol);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  function buildRosettes() {
+    $$("[data-rosette]").forEach(holder => {
+      const n = Number(holder.dataset.rosette);
+      let leaves = "";
+      for (let i = 0; i < n; i++) {
+        const a = (360 / n) * i;
+        leaves += `<use href="#pb-line" x="-11" y="-11" width="22" height="22" transform="rotate(${a}) translate(0 -78) rotate(180)"/>`;
+        leaves += `<circle r=".9" fill="currentColor" transform="rotate(${a + 180 / n}) translate(0 -64)"/>`;
+      }
+      holder.innerHTML = `
+        <svg viewBox="-100 -100 200 200">
+          <circle r="92" fill="none" stroke="currentColor" stroke-width=".25" stroke-dasharray="1 3"/>
+          <circle r="58" fill="none" stroke="currentColor" stroke-width=".3"/>
+          <circle r="54" fill="none" stroke="currentColor" stroke-width=".15"/>
+          ${leaves}
+        </svg>`;
+    });
+  }
+
+  function buildFloatingLeaves() {
+    const groups = $$(".float-depth", els.floatLayer);
+    const count = innerWidth < 640 ? 12 : 22;
+    for (let i = 0; i < count; i++) {
+      const roll = Math.random();
+      let symbol = "#pb-line", color = "#f8f1e4", opacity = rand(.08, .2), size = rand(28, 90), glow = false;
+      if (roll > .62 && roll <= .86) { symbol = "#pb"; color = "#d3283d"; opacity = rand(.35, .65); size = rand(12, 30); }
+      else if (roll > .86) { color = "#f4dfaa"; opacity = rand(.3, .55); size = rand(18, 40); glow = true; }
+
+      const leaf = leafSvg(symbol);
+      leaf.classList.add("float-leaf");
+      if (glow) leaf.classList.add("is-glow");
+      const s = leaf.style;
+      s.setProperty("--x", rand(0, 96) + "%");
+      s.setProperty("--y", rand(0, 94) + "%");
+      s.setProperty("--s", size + "px");
+      s.setProperty("--c", color);
+      s.setProperty("--o", opacity.toFixed(2));
+      s.setProperty("--dx", rand(-50, 50) + "px");
+      s.setProperty("--dy", rand(-70, 40) + "px");
+      s.setProperty("--r0", rand(-30, 30) + "deg");
+      s.setProperty("--r1", rand(-60, 60) + "deg");
+      s.setProperty("--dur", rand(9, 20) + "s");
+      s.setProperty("--delay", rand(-20, 0) + "s");
+      groups[i % groups.length].appendChild(leaf);
+    }
+  }
+
+  function buildBloom() {
+    const n = 14;
+    const radius = "clamp(150px, 40vmin, 400px)";
+    for (let i = 0; i < n; i++) {
+      const span = document.createElement("span");
+      const filled = i % 2 === 0;
+      span.style.cssText = `--a:${(360 / n) * i}deg;--r:${radius};--i:${i};--s:${filled ? 30 : 40}px;--c:${filled ? "#d3283d" : "#f4dfaa"};--o:${filled ? .85 : .6}`;
+      span.appendChild(leafSvg(filled ? "#pb" : "#pb-line"));
+      els.bloom.appendChild(span);
+    }
+  }
+
+  /* ---------- subtiele parallax ---------- */
+  function setupParallax() {
+    let px = 0, py = 0, sy = 0, queued = false;
+    const flush = () => {
+      queued = false;
+      els.floatLayer.style.setProperty("--px", px.toFixed(3));
+      els.floatLayer.style.setProperty("--py", py.toFixed(3));
+      els.floatLayer.style.setProperty("--sy", sy.toFixed(0));
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(flush); } };
+    addEventListener("pointermove", e => {
+      if (reduced() || e.pointerType !== "mouse") return;
+      px = (e.clientX / innerWidth - .5) * 2;
+      py = (e.clientY / innerHeight - .5) * 2;
+      queue();
+    }, { passive: true });
+    addEventListener("scroll", () => { if (!reduced()) { sy = scrollY; queue(); } }, { passive: true });
+  }
+
+  /* ---------- 3. confetti ---------- */
+  const Confetti = (() => {
+    const canvas = $("#confetti");
+    const ctx = canvas.getContext("2d");
+    const colors = ["#2257c9", "#163f9e", "#f8f1e4", "#ffffff", "#d3283d", "#e5505f", "#d8b26a", "#f4dfaa"];
+    const heart = new Path2D("M50 94C28 79 6 61 6 38 6 20 19 7 34 7c9 0 14 5 16 13 2-8 7-13 16-13 15 0 28 13 28 31 0 23-22 41-44 56Z");
+    let parts = [], raf = 0, w = 0, h = 0;
+
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      canvas.style.width = w + "px"; canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    addEventListener("resize", resize);
+    resize();
+
+    function burst({ x = .5, y = .5, count = 100, angle = -90, spread = 60, speed = 18, gravity = .22 } = {}) {
+      if (reduced()) return;
+      for (let i = 0; i < count; i++) {
+        const a = (angle + (Math.random() - .5) * spread) * Math.PI / 180;
+        const v = speed * rand(.45, 1.15);
+        const r = Math.random();
+        parts.push({
+          x: x * w, y: y * h, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: gravity,
+          size: rand(6, 13), rot: rand(0, 360), vr: rand(-10, 10), tilt: rand(0, 6.28), vt: rand(.04, .14),
+          color: colors[(Math.random() * colors.length) | 0],
+          shape: r < .22 ? "heart" : r < .6 ? "rect" : "strip",
+          life: 0, max: rand(220, 340)
+        });
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      parts = parts.filter(p => p.life < p.max && p.y < h + 50);
+      for (const p of parts) {
+        p.life++;
+        p.vx *= .975; p.vy = p.vy * .975 + p.g;
+        p.x += p.vx + Math.sin(p.tilt) * .7; p.y += p.vy;
+        p.rot += p.vr; p.tilt += p.vt;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, (p.max - p.life) / 50);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.scale(1, Math.cos(p.tilt));
+        ctx.fillStyle = p.color;
+        if (p.shape === "heart") {
+          const s = p.size * 1.5 / 100;
+          ctx.scale(s, s); ctx.translate(-50, -50); ctx.fill(heart);
+        } else if (p.shape === "strip") {
+          ctx.fillRect(-p.size * .18, -p.size * .8, p.size * .36, p.size * 1.6);
+        } else {
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * .66);
+        }
+        ctx.restore();
+      }
+      raf = parts.length ? requestAnimationFrame(tick) : 0;
+      if (!raf) ctx.clearRect(0, 0, w, h);
+    }
+
+    function clear() { parts = []; }
+    return { burst, clear };
+  })();
+
+  function celebrate(big = true) {
+    const n = big ? 120 : 50;
+    Confetti.burst({ x: 0, y: 1, angle: -62, spread: 34, count: n, speed: 26 });
+    Confetti.burst({ x: 1, y: 1, angle: -118, spread: 34, count: n, speed: 26 });
+    if (big) setTimeout(() => Confetti.burst({ x: .5, y: -.05, angle: 90, spread: 170, count: 110, speed: 7 }), 450);
+  }
+
+  /* ---------- 4. de onthulling ---------- */
+  const transitionTime = 800 + 6 * 60 + 80;
+
+  async function bandsIn() {
+    const b = els.bands;
+    b.hidden = false;
+    b.classList.add("no-trans");
+    b.classList.remove("is-out", "is-in");
+    void b.offsetWidth;
+    b.classList.remove("no-trans");
+    b.classList.add("is-in");
+    await sleep(transitionTime);
+  }
+
+  async function bandsOut() {
+    const b = els.bands;
+    b.classList.remove("is-in");
+    b.classList.add("is-out");
+    await new Promise(r => setTimeout(r, transitionTime));
+    b.hidden = true;
+  }
+
+  async function countdown(from = 3) {
+    const cd = els.countdown;
+    cd.hidden = false;
+    void cd.offsetWidth;
+    cd.classList.add("is-on");
+    for (let n = from; n >= 1 && !skipping; n--) {
+      els.countNum.textContent = n;
+      cd.classList.remove("tick");
+      void cd.offsetWidth;
+      cd.classList.add("tick");
+      await sleep(900);
+    }
+    cd.classList.remove("is-on", "tick");
+    await new Promise(r => setTimeout(r, 300));
+    cd.hidden = true;
+  }
+
+  function showMain() {
+    els.intro.hidden = true;
+    els.main.hidden = false;
+    document.body.classList.add("is-premiere");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function revealHero() {
+    els.hero.classList.add("is-revealed");
+    els.title.focus({ preventScroll: true });
+    setTimeout(() => celebrate(true), 350);
+  }
+
+  let busy = false;
+
+  async function startPremiere() {
+    if (busy) return;
+    busy = true;
+    skipping = false;
+
+    if (reduced()) {
+      showMain();
+      revealHero();
+      busy = false;
+      return;
+    }
+
+    els.skipBtn.hidden = false;
+    await bandsIn();
+    showMain();
+    await countdown(3);
+    els.skipBtn.hidden = true;
+    skipping = false;
+    revealHero();
+    await bandsOut();
+    busy = false;
+  }
+
+  async function replay() {
+    if (busy) return;
+    busy = true;
+    skipping = false;
+    if (!reduced()) await bandsIn();
+    resetState();
+    if (!reduced()) await bandsOut();
+    els.startBtn.focus({ preventScroll: true });
+    busy = false;
+  }
+
+  function resetState() {
+    Confetti.clear();
+    resetVideo();
+    els.hero.classList.remove("is-revealed");
+    $$(".is-visible").forEach(el => el.classList.remove("is-visible"));
+    finaleCelebrated = false;
+    els.main.hidden = true;
+    els.intro.hidden = false;
+    document.body.classList.remove("is-premiere");
+    window.scrollTo({ top: 0, behavior: "instant" });
+    // introductie-animaties opnieuw afspelen
+    els.intro.classList.remove("is-playing");
+    void els.intro.offsetWidth;
+    els.intro.classList.add("is-playing");
+  }
+
+  /* ---------- 5. video ---------- */
+  function youTubeId(input) {
+    if (!input) return null;
+    const url = input.trim();
+    const valid = id => (/^[\w-]{11}$/.test(id) ? id : null);
+    if (valid(url)) return url;
+    try {
+      const u = new URL(url);
+      const host = u.hostname.replace(/^(www\.|m\.|music\.)/, "");
+      if (host === "youtu.be") return valid(u.pathname.slice(1, 12));
+      if (host.endsWith("youtube.com") || host.endsWith("youtube-nocookie.com")) {
+        if (u.searchParams.get("v")) return valid(u.searchParams.get("v"));
+        const m = u.pathname.match(/\/(embed|shorts|live|v)\/([\w-]{11})/);
+        if (m) return m[2];
+      }
+    } catch (e) { /* ongeldige link */ }
+    return null;
+  }
+
+  function startTime(input) {
+    try {
+      const t = new URL(input).searchParams.get("t") || new URL(input).searchParams.get("start");
+      if (!t) return 0;
+      const m = t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
+      return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0;
+    } catch (e) { return 0; }
+  }
+
+  const videoId = youTubeId(CONFIG.youtube);
+  const hasVideo = Boolean(CONFIG.videobestand || videoId);
+
+  function setupVideo() {
+    if (videoId) {
+      els.fallbackLink.href = `https://www.youtube.com/watch?v=${videoId}`;
+      els.fallback.hidden = false;
+    }
+    if (!hasVideo) {
+      els.poster.classList.add("is-empty");
+      els.posterHint.textContent = "Noch gjin film keppele – plak de YouTube-link yn CONFIG";
+    }
+    els.poster.addEventListener("click", playVideo);
+  }
+
+  function playVideo() {
+    if (!hasVideo) return;
+    let player;
+    if (CONFIG.videobestand) {
+      player = document.createElement("video");
+      player.src = CONFIG.videobestand;
+      player.controls = true;
+      player.playsInline = true;
+      player.autoplay = true;
+    } else {
+      const start = startTime(CONFIG.youtube);
+      const params = new URLSearchParams({ autoplay: "1", rel: "0", playsinline: "1", modestbranding: "1" });
+      if (start) params.set("start", start);
+      player = document.createElement("iframe");
+      player.src = `https://www.youtube-nocookie.com/embed/${videoId}?${params}`;
+      player.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
+      player.allowFullscreen = true;
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+    }
+    player.title = `Fideoclip: ${CONFIG.titel}`;
+    els.poster.hidden = true;
+    els.screen.appendChild(player);
+    player.focus();
+  }
+
+  function resetVideo() {
+    $$("iframe, video", els.screen).forEach(el => el.remove());
+    els.poster.hidden = false;
+  }
+
+  /* ---------- 6. scroll-onthullingen & afsluiting ---------- */
+  let finaleCelebrated = false;
+  function setupObservers() {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        if (entry.target === els.finale && !finaleCelebrated) {
+          finaleCelebrated = true;
+          setTimeout(() => celebrate(false), 700);
+        }
+      });
+    }, { threshold: .25 });
+    $$(".on-scroll").forEach(el => io.observe(el));
+    io.observe(els.finale);
+  }
+
+  /* ---------- 7. volledig scherm (handig voor in de klas) ---------- */
+  function setupFullscreen() {
+    const btn = $("#fsToggle");
+    if (!document.fullscreenEnabled) return;
+    btn.hidden = false;
+    const label = btn.querySelector("span");
+    btn.addEventListener("click", () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen().catch(() => {});
+    });
+    document.addEventListener("fullscreenchange", () => {
+      label.textContent = document.fullscreenElement ? "Slute" : "Folslein skerm";
+    });
+  }
+
+  /* ---------- start ---------- */
+  applyConfig();
+  buildRosettes();
+  buildFloatingLeaves();
+  buildBloom();
+  setupParallax();
+  setupVideo();
+  setupObservers();
+  setupFullscreen();
+
+  els.startBtn.addEventListener("click", startPremiere);
+  els.replayBtn.addEventListener("click", replay);
+  els.skipBtn.addEventListener("click", skip);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && busy) skip();
+  });
+})();
+</script>
+</body>
+</html>
