@@ -217,6 +217,19 @@ body.is-premiere .float-layer{opacity:.55}
 
 .countdown{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .45s ease}
 .countdown.is-on{opacity:1}
+.count-prompt{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:1.5rem;pointer-events:none}
+.count-prompt__card{
+  margin:0;display:flex;align-items:center;gap:clamp(.7rem,2vw,1.4rem);text-align:center;
+  padding:clamp(1.2rem,3vw,2rem) clamp(1.6rem,5vw,3.4rem) clamp(1rem,2.6vw,1.7rem);border-radius:clamp(22px,4vw,40px);
+  background:radial-gradient(circle at 50% 30%,var(--navy-800),var(--navy-950));border:1px solid rgba(244,223,170,.45);
+  box-shadow:0 0 0 8px rgba(244,223,170,.08),0 0 90px rgba(34,87,201,.7),0 40px 90px rgba(0,0,0,.55);
+  font-family:var(--serif);font-weight:800;line-height:1;font-size:clamp(2rem,7vw,5.2rem);color:var(--cream);
+  opacity:0;transform:scale(.6) rotate(-4deg);
+  transition:opacity .5s var(--ease-out),transform .7s cubic-bezier(.34,1.56,.64,1);
+}
+.count-prompt__card svg{flex:none;width:.85em;height:.85em;color:var(--red);filter:drop-shadow(0 0 10px rgba(211,40,61,.6));animation:heartbeat .9s ease-in-out infinite}
+.count-prompt.is-on .count-prompt__card{opacity:1;transform:none}
+.count-prompt.is-out .count-prompt__card{opacity:0;transform:scale(1.15);transition-duration:.35s}
 .countdown{grid-auto-flow:row;align-content:center;gap:clamp(.8rem,2.5vh,1.4rem)}
 .countdown__stage{--size:min(58vmin,360px);position:relative;width:var(--size);height:var(--size);display:grid;place-items:center}
 .countdown__heart{position:relative;width:100%;height:100%;display:grid;place-items:center;animation:heartbeat .9s ease-in-out infinite;transform-origin:50% 55%}
@@ -604,6 +617,13 @@ body.is-premiere .float-layer{opacity:.55}
 </div>
 <div class="leaf-rain" id="leafRain" aria-hidden="true" hidden></div>
 
+<div class="count-prompt" id="countPrompt" role="status" aria-live="polite" hidden>
+  <p class="count-prompt__card">
+    <svg aria-hidden="true" viewBox="0 0 100 100"><use href="#pb"/></svg>
+    <span>Telle jim mei ôf?</span>
+    <svg aria-hidden="true" viewBox="0 0 100 100"><use href="#pb"/></svg>
+  </p>
+</div>
 <div class="countdown" id="countdown" role="status" aria-live="polite" hidden>
   <div class="countdown__stage">
     <div class="countdown__orbit" aria-hidden="true">
@@ -714,7 +734,7 @@ body.is-premiere .float-layer{opacity:.55}
     <header class="section-head on-scroll">
       <p class="eyebrow">Fryske top 100</p>
       <h2 id="voteTitle">Stim op <em>De Brêge</em>!</h2>
-      <p>Help it ferske fan groep 7/8 de Fryske top 100 yn. Elke stim telt!</p>
+      <p>Help it ferske fan groep 6, 7 en 8 de Fryske top 100 yn. Elke stim telt!</p>
       <p class="vote__deadline"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#pb"/></svg><span data-cfg="stimTot">Stimme kin oant en mei 26 desimber, 18.00 oere</span></p>
     </header>
 
@@ -785,7 +805,7 @@ body.is-premiere .float-layer{opacity:.55}
 const CONFIG = {
   // Plak hier de link naar je YouTube-video.
   // Werkt met: youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/… of een embed-link.
-  youtube: "https://www.youtube.com/watch?v=X1b1OHLkeFU",
+  youtube: "https://youtu.be/8JIFyQerfpg",
 
   // Alternatief: een eigen videobestand in dezelfde map als index.html (bijv. "clip.mp4").
   // Laat 'youtube' dan leeg.
@@ -794,9 +814,9 @@ const CONFIG = {
   titel: "De Brêge",
   ondertitel: "De offisjele fideoklip fan basisskoalle De Brêge, út Skasterbrêge",
   prijs: "Winner Sjong Junior 2026",
-  klas: "groep 7/8 skoaljier 2025/26",
-  makers: "Groep 7/8 · skoaljier 2025/26",
-  slotboodskip: "Groep 7/8 skoaljier 2025/26 fan basisskoalle De Brêge: tank foar jim prachtige stimmen en dizze moaie klip. Jim binne mei rjocht de winners fan Sjong Junior 2026!",
+  klas: "groep 6, 7 en 8 fan skoaljier 2025/26",
+  makers: "Groep 6, 7 en 8 · skoaljier 2025/26",
+  slotboodskip: "Groep 6, 7 en 8 fan skoaljier 2025/26 fan basisskoalle De Brêge: tank foar jim prachtige stimmen en dizze moaie klip. Jim binne mei rjocht de winners fan Sjong Junior 2026!",
 
   // Stempagina Fryske top 100 (de knop opent deze pagina, direct gefilterd op De Brêge)
   stemUrl: "https://frysketop100.nl/votes/create?filter%5Bsearch%5D=Skasterbr%C3%AAge&page=1",
@@ -1122,6 +1142,18 @@ const CONFIG = {
     rain.hidden = true;
   }
 
+  async function countPrompt() {
+    const el = $("#countPrompt");
+    el.hidden = false;
+    void el.offsetWidth;
+    el.classList.add("is-on");
+    await sleep(2300);
+    el.classList.add("is-out");
+    await new Promise(r => setTimeout(r, 350));
+    el.classList.remove("is-on", "is-out");
+    el.hidden = true;
+  }
+
   function showMain() {
     els.intro.hidden = true;
     els.main.hidden = false;
@@ -1167,6 +1199,7 @@ const CONFIG = {
     els.skipBtn.hidden = false;
     await bandsIn();
     showMain();
+    await countPrompt();
     await countdown(5);
     els.skipBtn.hidden = true;
     skipping = false;
